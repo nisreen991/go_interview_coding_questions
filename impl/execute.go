@@ -26,4 +26,28 @@ func Execute() {
 	}
 
 	fmt.Println("=====Stopping Fan-In=====")
+
+	ctxFanOut, cancelFanOut := context.WithCancel(context.Background())
+	defer cancelFanOut()
+	input := GenerateWork(ctxFanOut, []int{1, 2, 3, 4, 5})
+	fannedOut := FanOut(ctxFanOut, input, 3)
+	// fannedOut1 := FanOut(ctxFanOut, input, 3)
+	// fannedOut2 := FanOut(ctxFanOut, input, 3)
+	// fannedOut3 := FanOut(ctxFanOut, input, 3)
+
+	// for range input {
+	// 	select {
+	// 	case value := <-fannedOut1:
+	// 		fmt.Println("Fanned Out 1 received: ", value)
+	// 	case value := <-fannedOut2:
+	// 		fmt.Println("Fanned Out 2 received: ", value)
+	// 	case value := <-fannedOut3:
+	// 		fmt.Println("Fanned Out 3 received: ", value)
+	// 	}
+	// }
+	for value := range fannedOut {
+		fmt.Println("Fanned Out received: ", value)
+
+	}
+	fmt.Println("=====Stopping Fan-Out=====")
 }
