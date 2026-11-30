@@ -12,4 +12,8 @@ func Execute() {
 	fmt.Println("Longest Subarray With Sum Zero:", longestSubarrayWithSumZero)
 	fmt.Println("Number of Subarrays With Xor K:", numberofSubarraysWithXorK)
 	fmt.Println("Number of Subarrays With Sum K: ", numberofSubarraysWithSumK)
+	arr4 := []int{2, 3, 4, 5, 6}
+	fmt.Println("All Subarrays:")
+	printAllSubArrays := PrintAllSubArrays(arr4)
+	fmt.Println(printAllSubArrays)
 }
